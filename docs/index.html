@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIRIS | حلول التكييف المتكاملة</title>
+  <meta name="description" content="AIRIS للتكييف المركزي وأنظمة VRF ودكت التكييف والعزل وستاير الهواء في مصر. اطلب معاينة مجانية.">
+  <meta name="theme-color" content="#0A2A5C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIRIS | Integrated HVAC Solutions">
+  <meta property="og:description" content="Central AC and VRF, ductwork and insulation, air curtains. Request a free site visit.">
+  <meta property="og:image" content="https://ishvac.github.io/hvac-engineering-hub/assets/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="AIRIS Integrated HVAC Solutions">
+        <img src="assets/logo.png" alt="AIRIS Integrated HVAC Solutions" width="640" height="286">
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#services" data-i18n="nav_services">الخدمات</a>
+        <a href="#process" data-i18n="nav_process">طريقة العمل</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langBtn" lang="en">English</button>
+        <a class="btn btn-small btn-dark js-wa" href="#contact" data-i18n="hdr_wa">واتساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-wrap" id="top">
+      <div class="container hero">
+        <div class="hero-copy">
+          <h1 data-i18n="hero_h1">حلول التكييف المتكاملة وأنظمة الحريق الحديثة</h1>
+          <p class="hero-sub" data-i18n="hero_sub">من المعاينة إلى التسليم، لأصحاب المباني والمقاولين والمهندسين.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact" data-i18n="cta_visit">طلب معاينة مجانية</a>
+            <a class="btn btn-ghost js-wa" href="#contact" data-i18n="cta_wa">تواصل عبر واتساب</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 480 480" focusable="false">
+            <defs>
+              <linearGradient id="flow" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9BE7FA" stop-opacity="1"/>
+                <stop offset=".7" stop-color="#27B8E3" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#00A8D6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#flow)" stroke-linecap="round">
+              <path class="wave" style="--i:0" stroke-opacity=".95" stroke-width="3.2" pathLength="1" d="M760 92 C 640 96, 560 98, 476 96 C 392 104, 338 214, 246 238 S 96 318, 6 330"/>
+              <path class="wave" style="--i:1" stroke-opacity=".8"  stroke-width="2.8" pathLength="1" d="M760 146 C 640 150, 560 152, 476 150 C 396 158, 346 262, 252 284 S 104 356, 6 372"/>
+              <path class="wave" style="--i:2" stroke-opacity=".62" stroke-width="2.4" pathLength="1" d="M760 200 C 640 204, 560 206, 476 204 C 400 212, 354 304, 262 326 S 116 392, 6 412"/>
+              <path class="wave" style="--i:3" stroke-opacity=".44" stroke-width="2"   pathLength="1" d="M760 254 C 640 258, 560 260, 476 258 C 406 266, 362 342, 272 362 S 130 424, 6 450"/>
+              <path class="wave" style="--i:4" stroke-opacity=".28" stroke-width="1.6" pathLength="1" d="M760 308 C 640 312, 560 314, 476 312 C 412 320, 372 376, 286 394 S 150 446, 6 474"/>
+            </g>
+          </svg>
+          <div class="temp temp-out">
+            <span class="temp-val" dir="ltr"><span class="temp-num">38</span><span class="temp-unit">°C</span></span>
+            <span class="temp-cap" data-i18n="temp_out">خارج المبنى</span>
+          </div>
+          <div class="temp temp-in">
+            <span class="temp-val" dir="ltr"><span class="temp-num" id="tempIn">24</span><span class="temp-unit">°C</span></span>
+            <span class="temp-cap" data-i18n="temp_in">داخل المبنى</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 class="section-title" id="services-title" data-i18n="svc_title">الخدمات</h2>
+        <ul class="svc-list">
+          <li class="svc">
+            <h3 data-i18n="svc1_t">التكييف المركزي وأنظمة VRF</h3>
+            <p data-i18n="svc1_d">تصميم وتوريد وتركيب أنظمة التكييف للمباني الإدارية والتجارية.</p>
+          </li>
+          <li class="svc">
+            <h3 data-i18n="svc2_t">دكت التكييف والعزل</h3>
+            <p data-i18n="svc2_d">تصنيع وتوريد وتركيب شبكات الدكت الصاج وعزل الأنابيب.</p>
+          </li>
+          <li class="svc">
+            <h3 data-i18n="svc3_t">ستاير الهواء</h3>
+            <p data-i18n="svc3_d">توريد وتركيب ستاير الهواء للأبواب التجارية والصناعية، لمنع تسرب الهواء المكيّف إلى الخارج.</p>
+          </li>
+          <li class="svc svc-soon">
+            <h3><span data-i18n="svc4_t">أنظمة الحريق</span><span class="badge" data-i18n="svc4_badge">قريباً</span></h3>
+            <p data-i18n="svc4_d">أنظمة الإنذار والإطفاء. نجهّز الخدمة حالياً، واطلب معاينة لتسجيل اهتمامك.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="who" aria-labelledby="who-title">
+      <div class="container">
+        <h2 class="section-title" id="who-title" data-i18n="who_title">نعمل مع</h2>
+        <div class="who">
+          <div class="who-item">
+            <h3 data-i18n="who1_t">أصحاب المشاريع</h3>
+            <p data-i18n="who1_d">عرض سعر واضح البنود، ومتابعة حتى التسليم.</p>
+          </div>
+          <div class="who-item">
+            <h3 data-i18n="who2_t">المقاولون</h3>
+            <p data-i18n="who2_d">نعمل كمقاول باطن لأعمال التكييف ضمن مشروعك.</p>
+          </div>
+          <div class="who-item">
+            <h3 data-i18n="who3_t">المهندسون والاستشاريون</h3>
+            <p data-i18n="who3_d">ننفّذ وفق رسوماتكم ومواصفاتكم، ونعرض المواد للاعتماد قبل التوريد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <h2 class="section-title" id="process-title" data-i18n="proc_title">طريقة العمل</h2>
+        <ol class="steps">
+          <li><h3 data-i18n="proc1_t">المعاينة</h3><p data-i18n="proc1_d">نزور الموقع ونحدد المطلوب.</p></li>
+          <li><h3 data-i18n="proc2_t">عرض السعر</h3><p data-i18n="proc2_d">عرض مكتوب بالبنود والكميات والأسعار.</p></li>
+          <li><h3 data-i18n="proc3_t">الدفعة المقدمة</h3><p data-i18n="proc3_d">بعد الموافقة، دفعة مقدمة لتوريد المعدات.</p></li>
+          <li><h3 data-i18n="proc4_t">التنفيذ</h3><p data-i18n="proc4_d">تركيب واختبار الأنظمة قبل التشغيل.</p></li>
+          <li><h3 data-i18n="proc5_t">التسليم</h3><p data-i18n="proc5_d">تشغيل تجريبي ومحضر استلام وتسليم المستندات.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact-copy">
+          <h2 class="section-title" id="contact-title" data-i18n="contact_title">اطلب معاينة مجانية</h2>
+          <p data-i18n="contact_text">اكتب بياناتك وسنكمل معك على واتساب.</p>
+          <p class="contact-direct">
+            <span data-i18n="contact_direct">أو راسلنا مباشرة</span>
+          </p>
+          <p class="contact-links">
+            <a class="btn btn-dark js-wa" href="#contact" data-i18n="cta_wa">تواصل عبر واتساب</a>
+            <a class="phone-link" id="directPhone" href="#" hidden></a>
+          </p>
+        </div>
+
+        <form class="form" id="quoteForm" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="form_name">الاسم</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" data-i18n-placeholder="ph_name" placeholder="مثال: أحمد محمد" aria-describedby="err-name" required>
+            <p class="field-error" id="err-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="form_phone">رقم التليفون</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" data-i18n-placeholder="ph_phone" placeholder="01xxxxxxxxx" aria-describedby="err-phone" required>
+            <p class="field-error" id="err-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-service" data-i18n="form_service">الخدمة المطلوبة</label>
+            <select id="f-service" name="service" aria-describedby="err-service" required>
+              <option value="" data-i18n="opt_select">اختر الخدمة</option>
+              <option value="central" data-i18n="opt_central">التكييف المركزي / VRF</option>
+              <option value="ducts" data-i18n="opt_ducts">دكت التكييف والعزل</option>
+              <option value="curtains" data-i18n="opt_curtains">ستاير الهواء</option>
+              <option value="fire" data-i18n="opt_fire">أنظمة الحريق (استفسار)</option>
+              <option value="other" data-i18n="opt_other">أخرى / لا أعرف بعد</option>
+            </select>
+            <p class="field-error" id="err-service" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-location" data-i18n="form_location">موقع المشروع</label>
+            <input id="f-location" name="location" type="text" autocomplete="address-level2" data-i18n-placeholder="ph_location" placeholder="المدينة أو المنطقة" aria-describedby="err-location" required>
+            <p class="field-error" id="err-location" role="alert"></p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="form_submit">أرسل الطلب على واتساب</button>
+          <p class="form-note" data-i18n="form_note">سيفتح واتساب برسالة جاهزة. اضغط إرسال هناك لإتمام الطلب.</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p class="footer-brand"><strong>AIRIS</strong> <span data-i18n="footer_tag">Integrated HVAC Solutions</span></p>
+      <p class="footer-rights">&copy; <span id="year">2026</span> AIRIS. <span data-i18n="footer_rights">جميع الحقوق محفوظة.</span></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
