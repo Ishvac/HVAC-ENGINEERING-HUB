@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة أحمال التبريد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="تقدير مبدئي لحمل التبريد بالطن والكيلوواط و BTU/h لاختيار سعة الوحدة. لا يغني عن حساب مهندس معتمد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: inputs in the start column, a sticky result panel beside them; one column on phones.
+   Brand: AIRIS navy and cyan, same family as the website. */
+:root {
+  --bg: #F5F9FC;
+  --panel: #FFFFFF;
+  --ink: #1B2B45;
+  --muted: #566883;
+  --line: #D3E2EE;
+  --field: #FFFFFF;
+  --accent: #00A8D6;
+  --accent-ink: #00678A;
+  --on-accent: #FFFFFF;
+  --hero-bg: #0A2A5C;
+  --hero-ink: #FFFFFF;
+  --hero-muted: #A9C4E4;
+  --bar: #00A8D6;
+  --bar-top: #F6B454;
+  --track: #E4F1F8;
+  --warn-bg: #FFF3DC;
+  --warn-ink: #7A4B00;
+  --warn-line: #F0C777;
+  --head-font: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --body-font: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #081326; --panel: #0F1F3B; --ink: #E6EEF8; --muted: #9DB1CC; --line: #223B61;
+    --field: #0B182E; --accent: #3CC4EA; --accent-ink: #7FD8F2; --on-accent: #04121F; --hero-bg: #06204A; --hero-ink: #FFFFFF;
+    --hero-muted: #9FB9DB; --bar: #3CC4EA; --bar-top: #F6B454; --track: #172C4D;
+    --warn-bg: #3A2B0B; --warn-ink: #F6D58F; --warn-line: #7A5A1A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #081326; --panel: #0F1F3B; --ink: #E6EEF8; --muted: #9DB1CC; --line: #223B61;
+  --field: #0B182E; --accent: #3CC4EA; --accent-ink: #7FD8F2; --on-accent: #04121F; --hero-bg: #06204A; --hero-ink: #FFFFFF;
+  --hero-muted: #9FB9DB; --bar: #3CC4EA; --bar-top: #F6B454; --track: #172C4D;
+  --warn-bg: #3A2B0B; --warn-ink: #F6D58F; --warn-line: #7A5A1A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-block: 24px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--head-font); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); }
+h2 { font-size: 1.05rem; color: var(--accent-ink); }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+header.top { display: grid; gap: 8px; margin-bottom: 20px; }
+.lead { color: var(--muted); max-width: 62ch; }
+.notice {
+  background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+  border-radius: 8px; padding: 10px 14px; font-size: .94rem; max-width: 70ch;
+}
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+form.inputs { display: grid; gap: 26px; min-width: 0; }
+.group { display: grid; gap: 12px; min-width: 0; }
+.group > h2 { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 12px 14px; }
+.field { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.field label { font-size: .9rem; font-weight: 500; }
+.field .hint { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.field.wide { grid-column: 1 / -1; }
+input[type="text"], select {
+  width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; min-height: 44px;
+}
+input[type="text"] { text-align: right; font-variant-numeric: tabular-nums; }
+select { appearance: auto; }
+details.adv { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+details.adv > summary { cursor: pointer; padding: 12px 14px; font-weight: 500; min-height: 44px; }
+details.adv .body { padding: 4px 14px 16px; display: grid; gap: 14px; }
+details.adv .sub { font-size: .85rem; color: var(--muted); }
+
+.result { position: sticky; top: 16px; display: grid; gap: 14px; min-width: 0; }
+@media (max-width: 900px) { .result { position: static; } }
+.big {
+  background: var(--hero-bg); color: var(--hero-ink); border-radius: 14px; padding: 20px 20px 18px;
+  display: grid; gap: 10px;
+}
+.big .label { color: var(--hero-muted); font-size: .9rem; }
+.big .tr { font-family: var(--head-font); font-weight: 600; font-size: clamp(2.6rem, 2rem + 3vw, 3.6rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.big .tr small { font-size: 1.1rem; font-weight: 500; color: var(--hero-muted); margin-inline-start: 6px; }
+.big .alt { color: var(--hero-muted); font-variant-numeric: tabular-nums; }
+.big .pick { border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; font-weight: 500; }
+.big .pick span { display: block; color: var(--hero-muted); font-weight: 400; font-size: .88rem; margin-top: 2px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.metric { display: grid; gap: 0; min-width: 0; }
+.metric b { font-family: var(--head-font); font-weight: 600; font-variant-numeric: tabular-nums; font-size: 1.15rem; }
+.metric span { color: var(--muted); font-size: .82rem; line-height: 1.35; }
+
+.bars { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; gap: 3px; }
+.bars .row { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; }
+.bars .row b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars .track { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bars .fill { height: 100%; border-radius: 4px; background: var(--bar); transition: width .25s ease; }
+.bars li.top .fill { background: var(--bar-top); }
+@media (prefers-reduced-motion: reduce) { .bars .fill { transition: none; } }
+
+.warnings { display: grid; gap: 8px; }
+.warnings:empty { display: none; }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; font-size: .88rem; }
+
+button {
+  font: inherit; font-weight: 500; min-height: 44px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--accent-ink); background: var(--panel); color: var(--accent-ink);
+}
+button.primary { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#copyState { font-size: .85rem; color: var(--muted); }
+#summaryText { width: 100%; min-height: 8rem; font: inherit; font-size: .88rem; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.foot { margin-top: 28px; color: var(--muted); font-size: .85rem; max-width: 80ch; display: grid; gap: 6px; }
+
+.mobilebar {
+  display: none; position: fixed; inset-inline: 0; bottom: 0; z-index: 5;
+  background: var(--hero-bg); color: var(--hero-ink);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  justify-content: space-between; align-items: center; gap: 12px; text-decoration: none;
+}
+.mobilebar b { font-family: var(--head-font); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.mobilebar span { color: var(--hero-muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .mobilebar { display: flex; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>حاسبة أحمال التبريد</h1>
+    <p class="lead">أدخل بيانات المكان من المعاينة، وشوف الحمل التقريبي بالطن و BTU/h وأقرب سعة وحدة، ومن أين يأتي الحمل.</p>
+    <p class="notice">تقدير مبدئي للتسعير فقط. يستخدم افتراضات عامة قابلة للتعديل ولا يغني عن حساب أحمال مهندس. راجع النتيجة مع مهندس قبل أي طلب شراء أو تنفيذ.</p>
+  </header>
+
+  <div class="layout">
+    <form class="inputs" id="form" autocomplete="off" onsubmit="return false">
+
+      <section class="group" aria-labelledby="g1">
+        <h2 id="g1">المكان</h2>
+        <div class="fields">
+          <div class="field wide">
+            <label for="type">نوع المكان</label>
+            <select id="type"></select>
+          </div>
+          <div class="field">
+            <label for="area">المساحة (م²)</label>
+            <input type="text" id="area" inputmode="decimal" value="40">
+          </div>
+          <div class="field">
+            <label for="height">ارتفاع السقف (م)</label>
+            <input type="text" id="height" inputmode="decimal" value="3">
+          </div>
+          <div class="field">
+            <label for="people">عدد الأفراد</label>
+            <input type="text" id="people" inputmode="numeric">
+            <span class="hint" id="peopleHint"></span>
+          </div>
+          <div class="field">
+            <label for="light">الإضاءة (واط/م²)</label>
+            <input type="text" id="light" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="equip">الأجهزة (واط/م²)</label>
+            <input type="text" id="equip" inputmode="decimal">
+            <span class="hint">كمبيوترات، طابعات، ثلاجات عرض</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g2">
+        <h2 id="g2">الجدران والسقف</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="wallLen">طول الجدران المواجهة للخارج (م)</label>
+            <input type="text" id="wallLen" inputmode="decimal" value="7">
+            <span class="hint">اجمع أطوال الجدران التي تلامس الشارع أو الهواء الخارجي</span>
+          </div>
+          <div class="field">
+            <label for="wallType">نوع الجدار</label>
+            <select id="wallType">
+              <option value="1.7">طوب 25 سم بدون عزل</option>
+              <option value="0.7">طوب مع عزل حراري</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="roofType">السقف</label>
+            <select id="roofType">
+              <option value="none">دور متكرر، لا يوجد سقف معرض للشمس</option>
+              <option value="2.2">دور أخير، سقف خرسانة بدون عزل</option>
+              <option value="0.6">دور أخير، سقف معزول</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g3">
+        <h2 id="g3">الزجاج (م² لكل اتجاه)</h2>
+        <div class="fields">
+          <div class="field"><label for="gN">شمال</label><input type="text" id="gN" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="gE">شرق</label><input type="text" id="gE" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="gS">جنوب</label><input type="text" id="gS" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="gW">غرب</label><input type="text" id="gW" inputmode="decimal" value="6"></div>
+          <div class="field">
+            <label for="glassType">نوع الزجاج</label>
+            <select id="glassType">
+              <option value="5.8">زجاج مفرد</option>
+              <option value="2.8">زجاج مزدوج</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="shade">التظليل</label>
+            <select id="shade">
+              <option value="0.95">شفاف بدون ستائر</option>
+              <option value="0.6" selected>ستائر أو برسيانة داخلية</option>
+              <option value="0.45">زجاج عاكس أو ملوّن</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g4">
+        <h2 id="g4">ظروف التصميم</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="tIn">حرارة الداخل المطلوبة (°م)</label>
+            <input type="text" id="tIn" inputmode="decimal" value="24">
+          </div>
+          <div class="field">
+            <label for="tOut">حرارة الخارج (°م)</label>
+            <input type="text" id="tOut" inputmode="decimal" value="38">
+            <span class="hint">القاهرة: نحو 37.8 (قيمة 0.4% من بيانات مطار القاهرة)</span>
+          </div>
+          <div class="field">
+            <label for="safety">هامش أمان (%)</label>
+            <input type="text" id="safety" inputmode="decimal" value="10">
+            <span class="hint">يغطي حرارة المراوح والمجاري وما لم يُحسب</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="adv">
+        <summary>افتراضات متقدمة (للمهندس)</summary>
+        <div class="body">
+          <p class="sub">كل القيم قابلة للتعديل. تتغير الأفراد والتهوية تلقائيًا مع نوع المكان.</p>
+          <div class="fields">
+            <div class="field"><label for="wOut">رطوبة الهواء الخارجي (جم/كجم)</label><input type="text" id="wOut" inputmode="decimal" value="8.1"><span class="hint">القاهرة 0.4%: نحو 8.1</span></div>
+            <div class="field"><label for="dtSupply">فرق حرارة الهواء المورد (°م)</label><input type="text" id="dtSupply" inputmode="decimal" value="10"></div>
+            <div class="field"><label for="wallAdd">إضافة الشمس على الجدران (°م)</label><input type="text" id="wallAdd" inputmode="decimal" value="4"></div>
+            <div class="field"><label for="roofAdd">إضافة الشمس على السقف (°م)</label><input type="text" id="roofAdd" inputmode="decimal" value="15"></div>
+            <div class="field"><label for="sN">شمس على الزجاج شمال (واط/م²)</label><input type="text" id="sN" inputmode="decimal" value="110"></div>
+            <div class="field"><label for="sE">شرق</label><input type="text" id="sE" inputmode="decimal" value="400"></div>
+            <div class="field"><label for="sS">جنوب</label><input type="text" id="sS" inputmode="decimal" value="200"></div>
+            <div class="field"><label for="sW">غرب</label><input type="text" id="sW" inputmode="decimal" value="400"></div>
+            <div class="field"><label for="ps">حرارة الفرد المحسوسة (واط)</label><input type="text" id="ps" inputmode="decimal"></div>
+            <div class="field"><label for="pl">حرارة الفرد الكامنة (واط)</label><input type="text" id="pl" inputmode="decimal"></div>
+            <div class="field"><label for="rp">هواء نقي للفرد (لتر/ثانية)</label><input type="text" id="rp" inputmode="decimal"></div>
+            <div class="field"><label for="ra">هواء نقي للمتر (لتر/ثانية/م²)</label><input type="text" id="ra" inputmode="decimal"></div>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <aside class="result" id="result" aria-live="polite">
+      <div class="big">
+        <div class="label">الحمل التقريبي</div>
+        <div class="tr"><span id="outTR">0</span><small>طن تبريد</small></div>
+        <div class="alt"><bdi dir="ltr"><span id="outKW">0</span> kW</bdi> · <bdi dir="ltr"><span id="outBTU">0</span> BTU/h</bdi></div>
+        <div class="pick"><span id="pickLine"></span><span id="pickNote"></span></div>
+      </div>
+
+      <div class="panel">
+        <div class="metrics">
+          <div class="metric"><b id="mWm2">0</b><span>واط لكل م²</span></div>
+          <div class="metric"><b id="mM2tr">0</b><span>م² لكل طن</span></div>
+          <div class="metric"><b id="mAir">0</b><span id="mAirLbl">لتر/ثانية هواء مورد</span></div>
+          <div class="metric"><b id="mFresh">0</b><span>لتر/ثانية هواء نقي</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>من أين يأتي الحمل</h2>
+        <ul class="bars" id="bars"></ul>
+      </div>
+
+      <div class="warnings" id="warnings"></div>
+
+      <div class="panel">
+        <div class="actions">
+          <button type="button" class="primary" id="copyBtn">نسخ الملخص</button>
+          <span id="copyState" role="status"></span>
+        </div>
+        <textarea id="summaryText" readonly aria-label="ملخص الحساب" hidden></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <p>الطريقة: حمل الأفراد والإضاءة والأجهزة، توصيل الحرارة عبر الجدران والسقف والزجاج بفرق حرارة مكافئ، حمل الشمس على الزجاج حسب الاتجاه، وحمل الهواء النقي (محسوس وكامن). المجموع مضروب في هامش الأمان.</p>
+    <p>حد الهواء النقي مبني على قيم مرجعية تقريبية من ASHRAE 62.1، وظروف القاهرة من بيانات الطقس الهندسية لمطار القاهرة (1973 إلى 1996). قيم الشمس والجدران والسقف تقديرية قابلة للتعديل.</p>
+  </div>
+</div>
+
+<a class="mobilebar" href="#result" id="mobileBar" aria-label="الانتقال إلى النتيجة">
+  <b><span id="mbTR" style="color:inherit;font-size:inherit">0</span> طن</b>
+  <span id="mbBTU">0 BTU/h</span>
+</a>
+
+<script>
+(function () {
+  "use strict";
+
+  /* نوع المكان: كثافة الأفراد (م² للفرد)، إضاءة، أجهزة، حرارة الفرد (محسوسة/كامنة)، هواء نقي للفرد وللمتر.
+     قيم تقديرية قابلة للتعديل. الهواء النقي مرجعه ASHRAE 62.1 تقريبًا. */
+  var PRESETS = {
+    office:  { name: "مكتب",             m2p: 10, light: 12, equip: 15, ps: 75, pl: 55, rp: 2.5, ra: 0.3 },
+    shop:    { name: "محل تجاري",        m2p: 6,  light: 20, equip: 5,  ps: 75, pl: 70, rp: 3.8, ra: 0.6 },
+    clinic:  { name: "عيادة",            m2p: 8,  light: 12, equip: 20, ps: 75, pl: 55, rp: 2.5, ra: 0.3 },
+    meeting: { name: "قاعة اجتماعات",    m2p: 2,  light: 12, equip: 10, ps: 75, pl: 55, rp: 2.5, ra: 0.3 },
+    cafe:    { name: "مطعم أو كافيه (صالة)", m2p: 1.5, light: 15, equip: 10, ps: 80, pl: 80, rp: 3.8, ra: 0.9 },
+    class:   { name: "فصل أو قاعة تدريب", m2p: 2,  light: 12, equip: 5,  ps: 70, pl: 45, rp: 5.0, ra: 0.6 }
+  };
+  var SIZES = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+  var W_PER_TR = 3516.85, BTU_PER_W = 3.41214;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var peopleTouched = false;
+
+  function num(id) {
+    var s = String($(id).value || "");
+    s = s.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+         .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+         .replace(/[٫،,]/g, ".").replace(/\s+/g, "");
+    var n = parseFloat(s);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+  function fmt(n, d) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+  function ltr(t) { return "\u2066" + t + "\u2069"; }
+  function setVal(id, v) { $(id).value = String(v); }
+
+  function fillType() {
+    var sel = $("type");
+    Object.keys(PRESETS).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k; o.textContent = PRESETS[k].name; sel.appendChild(o);
+    });
+  }
+
+  function applyPreset(resetPeople) {
+    var p = PRESETS[$("type").value];
+    setVal("light", p.light); setVal("equip", p.equip);
+    setVal("ps", p.ps); setVal("pl", p.pl); setVal("rp", p.rp); setVal("ra", p.ra);
+    if (resetPeople) peopleTouched = false;
+    autoPeople();
+  }
+  function autoPeople() {
+    var p = PRESETS[$("type").value];
+    var auto = Math.max(1, Math.round(num("area") / p.m2p));
+    $("peopleHint").textContent = "تقدير تلقائي: فرد لكل " + p.m2p + " م². عدّله لو عندك العدد الفعلي.";
+    if (!peopleTouched) setVal("people", auto);
+  }
+
+  function calc() {
+    var area = num("area"), h = num("height");
+    var people = num("people");
+    var tIn = num("tIn"), tOut = num("tOut");
+    var dT = Math.max(0, tOut - tIn);
+
+    var peopleS = people * num("ps");
+    var peopleL = people * num("pl");
+    var lights = area * num("light");
+    var equip = area * num("equip");
+
+    var gl = { N: num("gN"), E: num("gE"), S: num("gS"), W: num("gW") };
+    var glassTot = gl.N + gl.E + gl.S + gl.W;
+    var wallGross = num("wallLen") * h;
+    var wallNet = Math.max(0, wallGross - glassTot);
+    var uWall = parseFloat($("wallType").value);
+    var walls = wallNet * uWall * (dT + num("wallAdd"));
+
+    var roofSel = $("roofType").value;
+    var roof = roofSel === "none" ? 0 : area * parseFloat(roofSel) * (dT + num("roofAdd"));
+
+    var glassCond = glassTot * parseFloat($("glassType").value) * dT;
+    var sc = parseFloat($("shade").value);
+    var glassSun = sc * (gl.N * num("sN") + gl.E * num("sE") + gl.S * num("sS") + gl.W * num("sW"));
+
+    var fresh = people * num("rp") + area * num("ra");              // L/s
+    var ventS = 1.2 * fresh * dT;
+    // رطوبة الداخل عند حرارة الداخل و 50% رطوبة نسبية (Magnus)
+    var pws = 611.2 * Math.exp(17.62 * tIn / (243.12 + tIn));
+    var pv = 0.5 * pws;
+    var wIn = 1000 * 0.622 * pv / (101325 - pv);                    // g/kg
+    var dW = Math.max(0, num("wOut") - wIn);
+    var ventL = 3.0 * fresh * dW;
+
+    var sensible = peopleS + lights + equip + walls + roof + glassCond + glassSun + ventS;
+    var latent = peopleL + ventL;
+    var base = sensible + latent;
+    var safetyPct = num("safety");
+    var safety = base * safetyPct / 100;
+    var total = base + safety;
+
+    var dtSupply = Math.max(1, num("dtSupply"));
+    var supplyLs = (sensible * (1 + safetyPct / 100)) / (1.2 * dtSupply);
+
+    return {
+      area: area, people: people, dT: dT, wIn: wIn, dW: dW, glassTot: glassTot, wallGross: wallGross,
+      parts: [
+        { k: "الأفراد", v: peopleS + peopleL },
+        { k: "الإضاءة", v: lights },
+        { k: "الأجهزة", v: equip },
+        { k: "الجدران", v: walls },
+        { k: "السقف", v: roof },
+        { k: "الزجاج: حرارة", v: glassCond },
+        { k: "الزجاج: شمس", v: glassSun },
+        { k: "الهواء النقي", v: ventS + ventL },
+        { k: "هامش الأمان", v: safety }
+      ],
+      sensible: sensible, latent: latent, total: total, fresh: fresh, supplyLs: supplyLs
+    };
+  }
+
+  function pick(btu) {
+    if (btu <= 0) return { line: "أدخل المساحة لتظهر السعة المقترحة", note: "" };
+    if (btu <= SIZES[SIZES.length - 1]) {
+      var s = SIZES.find(function (x) { return x >= btu; });
+      var over = Math.round((s / btu - 1) * 100);
+      var note = over > 30
+        ? "أكبر من الحمل بنحو " + over + "%. وحدة أكبر بكثير من اللازم تتعب في التحكم بالرطوبة؛ راجع مع المهندس."
+        : "أكبر من الحمل بنحو " + over + "%.";
+      return { line: "وحدة بسعة " + ltr(fmt(s) + " BTU/h"), note: note };
+    }
+    if (btu > 150000) {
+      return { line: "حمل كبير يحتاج دراسة", note: "يُفضل نظام مركزي أو VRF يحدده مهندس، وليس مجموعة وحدات منفصلة." };
+    }
+    var n = Math.ceil(btu / SIZES[SIZES.length - 1]);
+    var each = btu / n;
+    var sz = SIZES.find(function (x) { return x >= each; });
+    return { line: n + " وحدات بسعة " + ltr(fmt(sz) + " BTU/h") + " لكل واحدة", note: "تقسيم الحمل على أكثر من وحدة، وتوزيعها على المساحة يحدده المهندس." };
+  }
+
+  function render() {
+    var r = calc();
+    var kw = r.total / 1000, tr = r.total / W_PER_TR, btu = r.total * BTU_PER_W;
+    $("outTR").textContent = fmt(tr, 1);
+    $("outKW").textContent = fmt(kw, 1);
+    $("outBTU").textContent = fmt(Math.round(btu / 100) * 100);
+    var pk = pick(btu);
+    $("pickLine").textContent = pk.line;
+    $("pickNote").textContent = pk.note;
+
+    var wm2 = r.area > 0 ? r.total / r.area : 0;
+    $("mWm2").textContent = fmt(wm2);
+    $("mM2tr").textContent = tr > 0 ? fmt(r.area / tr, 1) : "0";
+    $("mAir").textContent = fmt(r.supplyLs);
+    $("mAirLbl").textContent = "لتر/ثانية هواء مورد (" + ltr(fmt(r.supplyLs * 2.1189) + " CFM") + ")";
+    $("mFresh").textContent = fmt(r.fresh, 1);
+
+    var parts = r.parts.filter(function (p) { return p.v > 0.5; }).sort(function (a, b) { return b.v - a.v; });
+    var max = parts.length ? parts[0].v : 1;
+    var ul = $("bars"); ul.innerHTML = "";
+    parts.forEach(function (p, i) {
+      var li = document.createElement("li");
+      if (i === 0) li.className = "top";
+      var pct = r.total > 0 ? p.v / r.total * 100 : 0;
+      li.innerHTML = '<div class="row"><span></span><b></b></div><div class="track"><div class="fill"></div></div>';
+      li.querySelector("span").textContent = p.k;
+      li.querySelector("b").textContent = fmt(p.v) + " واط · " + fmt(pct) + "%";
+      li.querySelector(".fill").style.width = (p.v / max * 100).toFixed(1) + "%";
+      ul.appendChild(li);
+    });
+
+    var warns = [];
+    if (r.area <= 0) warns.push("أدخل مساحة المكان.");
+    if (r.area > 0 && (wm2 < 70 || wm2 > 350)) warns.push("الحمل " + fmt(wm2) + " واط/م² خارج المعتاد (من 70 إلى 350). راجع المساحة وأعداد الأفراد والزجاج.");
+    if (r.glassTot > r.wallGross && r.glassTot > 0) warns.push("مساحة الزجاج أكبر من مساحة الجدران الخارجية. راجع طول الجدران أو ارتفاع السقف.");
+    if (r.dT < 8) warns.push("فرق الحرارة بين الداخل والخارج صغير. تأكد من حرارة الخارج.");
+    var w = $("warnings"); w.innerHTML = "";
+    warns.forEach(function (t) { var d = document.createElement("div"); d.className = "warn"; d.textContent = t; w.appendChild(d); });
+    if (r.dW === 0) {
+      var d2 = document.createElement("div"); d2.className = "warn";
+      d2.textContent = "الهواء الخارجي بهذه القيمة أجف من الداخل، فلا يُحسب حمل كامن للهواء النقي. في مناطق أرطب (الساحل) ارفع قيمة الرطوبة في الافتراضات المتقدمة.";
+      w.appendChild(d2);
+    }
+
+    $("mbTR").textContent = fmt(tr, 1);
+    $("mbBTU").textContent = ltr(fmt(Math.round(btu / 100) * 100) + " BTU/h");
+
+    return { r: r, tr: tr, kw: kw, btu: btu, pk: pk };
+  }
+
+  function summary() {
+    var o = render(), r = o.r;
+    var t = PRESETS[$("type").value].name;
+    return [
+      "تقدير مبدئي لحمل التبريد (AIRIS)",
+      "المكان: " + t + "، " + fmt(r.area) + " م²، " + fmt(r.people) + " أفراد",
+      "الحمل: " + fmt(o.tr, 1) + " طن (" + fmt(o.kw, 1) + " كيلوواط، " + ltr(fmt(Math.round(o.btu / 100) * 100) + " BTU/h") + ")",
+      "السعة المقترحة: " + o.pk.line,
+      "هواء مورد: " + fmt(r.supplyLs) + " لتر/ثانية، هواء نقي: " + fmt(r.fresh, 1) + " لتر/ثانية",
+      "ملاحظة: تقدير مبدئي يراجعه مهندس قبل الشراء أو التنفيذ."
+    ].join("\n");
+  }
+
+  function copy() {
+    var text = summary(), ta = $("summaryText"), st = $("copyState");
+    function fallback() {
+      ta.hidden = false; ta.value = text; ta.focus(); ta.select();
+      st.textContent = "اضغط نسخ من القائمة بعد التحديد.";
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          ta.hidden = true; st.textContent = "تم النسخ.";
+        }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  fillType();
+  $("type").value = "office";
+  applyPreset(true);
+  $("type").addEventListener("change", function () { applyPreset(true); render(); });
+  $("people").addEventListener("input", function () { peopleTouched = true; });
+  $("area").addEventListener("input", autoPeople);
+  $("form").addEventListener("input", render);
+  $("form").addEventListener("change", render);
+  $("copyBtn").addEventListener("click", copy);
+  window.__airisCalc = { calc: calc, render: render, summary: summary };
+  render();
+})();
+</script>
+</body>
+</html>
