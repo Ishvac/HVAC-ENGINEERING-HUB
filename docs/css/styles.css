@@ -709,6 +709,31 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .form-status.is-error { background: #FBE9E7; color: #8C1D18; }
 .form-status a { color: inherit; font-weight: 700; }
 
+/* ---------- Photo gallery under the services ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery figure { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--navy); }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery figcaption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.6rem 0.9rem 0.6rem;
+  background: linear-gradient(transparent, rgba(4, 20, 47, 0.82));
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.gallery-note { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.sys-media img[src$="vrf.jpg"] { object-position: 25% 50%; }
+
 /* ---------- Footer & floating button ---------- */
 .site-footer { padding-block: 1.75rem; background: var(--navy-deep); color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
@@ -774,6 +799,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 
   .calc { grid-template-columns: 1fr; gap: 1.5rem; }
   .svc { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .who { grid-template-columns: 1fr; }
   .who-item { padding-inline: 0; padding-block: 1.25rem; }
   .who-item + .who-item { border-inline-start: 0; border-block-start: 1px solid rgba(10, 42, 92, 0.28); }
