@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIRIS | حلول التكييف المتكاملة</title>
-  <meta name="description" content="AIRIS للتكييف المركزي وأنظمة VRF ودكت التكييف والعزل وستاير الهواء في مصر. اطلب معاينة مجانية.">
+  <title>AIRIS | التكييف المركزي والهندسة الميكانيكية</title>
+  <meta name="description" content="AIRIS: تصميم وتوريد وتركيب أنظمة VRF والتكييف الكونسيلد والدكت في مصر. احسب قدرة التكييف واطلب معاينة مجانية.">
   <meta name="theme-color" content="#0A2A5C">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="AIRIS | Integrated HVAC Solutions">
-  <meta property="og:description" content="Central AC and VRF, ductwork and insulation, air curtains. Request a free site visit.">
+  <meta property="og:description" content="VRF, concealed and ducted air conditioning. Estimate your cooling load and request a free site visit.">
   <meta property="og:image" content="https://ishvac.github.io/HVAC-ENGINEERING-HUB/assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>.sys-media img { opacity: 1; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
@@ -24,10 +25,12 @@
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="#top" aria-label="AIRIS Integrated HVAC Solutions">
-        <img src="assets/logo.png" alt="AIRIS Integrated HVAC Solutions" width="640" height="286">
+        <img src="assets/logo-header.webp" alt="AIRIS Integrated HVAC Solutions" width="360" height="161">
       </a>
 
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#systems" data-i18n="nav_systems">الأنظمة</a>
+        <a href="#calculator" data-i18n="nav_calc">الحاسبة</a>
         <a href="#services" data-i18n="nav_services">الخدمات</a>
         <a href="#process" data-i18n="nav_process">طريقة العمل</a>
         <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
@@ -36,39 +39,66 @@
       <div class="header-actions">
         <button type="button" class="lang-btn" id="langBtn" lang="en">English</button>
         <a class="btn btn-small btn-dark js-wa" href="#contact" data-i18n="hdr_wa">واتساب</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero-wrap" id="top">
-      <div class="container hero">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 data-i18n="hero_h1">حلول التكييف المتكاملة وأنظمة الحريق الحديثة</h1>
-          <p class="hero-sub" data-i18n="hero_sub">من المعاينة إلى التسليم، لأصحاب المباني والمقاولين والمهندسين.</p>
+          <h1 data-i18n="hero_h1">تكييف مركزي يُصمَّم بالحسابات، لا بالتخمين</h1>
+          <p class="hero-sub" data-i18n="hero_sub">نصمم ونورّد ونركّب أنظمة VRF والكونسيلد والدكت للمباني التجارية والإدارية، من المعاينة حتى محضر التسليم.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#contact" data-i18n="cta_visit">طلب معاينة مجانية</a>
-            <a class="btn btn-ghost js-wa" href="#contact" data-i18n="cta_wa">تواصل عبر واتساب</a>
+            <a class="btn btn-primary" href="#contact" data-i18n="cta_visit">اطلب معاينة مجانية</a>
+            <a class="btn btn-ghost" href="#calculator" data-i18n="cta_calc">احسب قدرة التكييف</a>
           </div>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 480 480" focusable="false">
-            <defs>
-              <linearGradient id="flow" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#9BE7FA" stop-opacity="1"/>
-                <stop offset=".7" stop-color="#27B8E3" stop-opacity=".9"/>
-                <stop offset="1" stop-color="#00A8D6" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g fill="none" stroke="url(#flow)" stroke-linecap="round">
-              <path class="wave" style="--i:0" stroke-opacity=".95" stroke-width="3.2" pathLength="1" d="M760 92 C 640 96, 560 98, 476 96 C 392 104, 338 214, 246 238 S 96 318, 6 330"/>
-              <path class="wave" style="--i:1" stroke-opacity=".8"  stroke-width="2.8" pathLength="1" d="M760 146 C 640 150, 560 152, 476 150 C 396 158, 346 262, 252 284 S 104 356, 6 372"/>
-              <path class="wave" style="--i:2" stroke-opacity=".62" stroke-width="2.4" pathLength="1" d="M760 200 C 640 204, 560 206, 476 204 C 400 212, 354 304, 262 326 S 116 392, 6 412"/>
-              <path class="wave" style="--i:3" stroke-opacity=".44" stroke-width="2"   pathLength="1" d="M760 254 C 640 258, 560 260, 476 258 C 406 266, 362 342, 272 362 S 130 424, 6 450"/>
-              <path class="wave" style="--i:4" stroke-opacity=".28" stroke-width="1.6" pathLength="1" d="M760 308 C 640 312, 560 314, 476 312 C 412 320, 372 376, 286 394 S 150 446, 6 474"/>
-            </g>
-          </svg>
+        <div class="hero-art" id="heroArt" aria-hidden="true">
+          <canvas class="flow" id="flow"></canvas>
+
+          <div class="stage">
+            <div class="scene" id="scene">
+              <div class="floor"></div>
+              <div class="unit">
+                <div class="face f-shadow"></div>
+                <div class="face f-back"></div>
+                <div class="face f-left louvers"></div>
+                <div class="face f-right louvers"></div>
+                <div class="face f-top"></div>
+                <div class="face f-front">
+                  <svg class="fan" viewBox="0 0 200 200" focusable="false">
+                    <circle cx="100" cy="100" r="96" fill="#0A1B36"/>
+                    <g class="blades" fill="#2E5A93" stroke="#5B93D3" stroke-width="0.8" stroke-linejoin="round">
+                      <path d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <path transform="rotate(60 100 100)" d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <path transform="rotate(120 100 100)" d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <path transform="rotate(180 100 100)" d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <path transform="rotate(240 100 100)" d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <path transform="rotate(300 100 100)" d="M100 100 C108 70 132 52 164 58 C156 84 130 106 100 100Z"/>
+                      <circle cx="100" cy="100" r="13" fill="#00A8D6" stroke="none"/>
+                      <circle cx="100" cy="100" r="5" fill="#06204A" stroke="none"/>
+                    </g>
+                    <g fill="none" stroke="#B7C7DC" stroke-width="2.2">
+                      <circle cx="100" cy="100" r="90"/>
+                      <circle cx="100" cy="100" r="64"/>
+                      <circle cx="100" cy="100" r="38"/>
+                      <path d="M100 14V186M14 100H186M39 39L161 161M161 39L39 161"/>
+                    </g>
+                    <circle cx="100" cy="100" r="96" fill="none" stroke="#D5DFEC" stroke-width="5"/>
+                  </svg>
+                  <span class="plate">AIRIS</span>
+                  <i class="led"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="temp temp-out">
             <span class="temp-val" dir="ltr"><span class="temp-num">38</span><span class="temp-unit">°C</span></span>
             <span class="temp-cap" data-i18n="temp_out">خارج المبنى</span>
@@ -79,8 +109,212 @@
           </div>
         </div>
       </div>
+
+      <div class="container">
+        <ul class="proof">
+          <li><strong data-i18n="proof1_t">معاينة مجانية</strong><span data-i18n="proof1_d">نزور الموقع ونحدد المطلوب.</span></li>
+          <li><strong data-i18n="proof2_t">عرض سعر مكتوب</strong><span data-i18n="proof2_d">ببنود وكميات وأسعار واضحة.</span></li>
+          <li><strong data-i18n="proof3_t">محضر استلام</strong><span data-i18n="proof3_d">تشغيل تجريبي وتسليم المستندات.</span></li>
+        </ul>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
     </section>
 
+    <!-- ================= Systems ================= -->
+    <section class="section" id="systems" aria-labelledby="systems-title">
+      <div class="container">
+        <h2 class="section-title" id="systems-title" data-i18n="sys_title">الأنظمة والمعدات</h2>
+        <p class="section-lead" data-i18n="sys_intro">ثلاثة أنظمة نعمل بها. الاختيار بينها يعتمد على المساحة وعدد المناطق وارتفاع السقف، وتحدده المعاينة.</p>
+
+        <ul class="sys-grid">
+          <!-- VRF -->
+          <li class="sys">
+            <article class="sys-card tilt">
+              <figure class="sys-media">
+                <svg class="sys-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                  <g fill="rgba(155,231,250,.08)" stroke="#9BE7FA" stroke-width="2" stroke-linejoin="round">
+                    <rect x="22" y="62" width="76" height="100" rx="6"/>
+                    <circle cx="60" cy="112" r="28"/>
+                    <circle cx="60" cy="112" r="10"/>
+                    <rect x="212" y="26" width="86" height="26" rx="5"/>
+                    <rect x="212" y="87" width="86" height="26" rx="5"/>
+                    <rect x="212" y="148" width="86" height="26" rx="5"/>
+                  </g>
+                  <g fill="none" stroke="#9BE7FA" stroke-width="2" stroke-linecap="round">
+                    <path d="M98 100H154V39H212M154 100V161H212M154 100H212" />
+                    <path d="M222 44H288M222 105H288M222 166H288" stroke-opacity=".5" stroke-width="1.5"/>
+                  </g>
+                  <g fill="none" stroke="#F6B454" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round">
+                    <path d="M98 122H142V57H212M142 122V143H212M142 122V114H212" transform="translate(0 0)"/>
+                  </g>
+                </svg>
+                <img src="images/vrf.jpg" alt="نظام VRF" data-i18n-alt="sys1_alt" width="640" height="400" loading="lazy" decoding="async">
+                <figcaption class="sys-tag" data-i18n="sys_diagram">مخطط توضيحي</figcaption>
+              </figure>
+              <div class="sys-body">
+                <h3><span data-i18n="sys1_name">VRF</span><small data-i18n="sys1_sub">وحدة خارجية واحدة لعدة مناطق</small></h3>
+                <p data-i18n="sys1_d">وحدة خارجية بضاغط Inverter تخدم عدة وحدات داخلية عبر مواسير نحاس، ولكل منطقة تحكم مستقل في الحرارة.</p>
+                <dl class="specs">
+                  <div><dt data-i18n="spec_use">الأنسب لـ</dt><dd data-i18n="sys1_use">مكاتب متعددة الغرف، عيادات، فنادق صغيرة، أدوار تجارية</dd></div>
+                  <div><dt data-i18n="spec_strong">نقطة القوة</dt><dd data-i18n="sys1_strong">تحكم مستقل لكل منطقة، واستهلاك أقل عند الحمل الجزئي</dd></div>
+                  <div><dt data-i18n="spec_note">يُراعى</dt><dd data-i18n="sys1_note">تكلفة أولية أعلى، ويحتاج تصميم مواسير ومكاناً للوحدة الخارجية</dd></div>
+                  <div><dt data-i18n="spec_install">التركيب</dt><dd data-i18n="sys1_install">مواسير نحاس معزولة وتمديدات تحكم</dd></div>
+                </dl>
+                <a class="sys-cta js-wa-sys" href="#contact" data-sys="sys1_name" data-i18n="sys_ask">اسأل عن هذا النظام</a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Concealed -->
+          <li class="sys">
+            <article class="sys-card tilt">
+              <figure class="sys-media">
+                <svg class="sys-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                  <g fill="none" stroke="#9BE7FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 30H304"/>
+                    <path d="M16 86H92M108 86H192M208 86H304"/>
+                    <path d="M16 176H304" stroke-opacity=".6"/>
+                    <path d="M24 30L16 40M52 30L44 40M80 30L72 40M108 30L100 40M136 30L128 40M164 30L156 40M192 30L184 40M220 30L212 40M248 30L240 40M276 30L268 40M304 30L296 40" stroke-opacity=".35" stroke-width="1.4"/>
+                  </g>
+                  <rect x="70" y="44" width="180" height="34" rx="6" fill="rgba(155,231,250,.1)" stroke="#9BE7FA" stroke-width="2"/>
+                  <circle cx="106" cy="61" r="11" fill="none" stroke="#9BE7FA" stroke-width="1.6"/>
+                  <path d="M134 52H236M134 61H236M134 70H236" stroke="#9BE7FA" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+                  <rect x="92" y="83" width="16" height="6" rx="2" fill="#9BE7FA"/>
+                  <rect x="192" y="83" width="16" height="6" rx="2" fill="#9BE7FA"/>
+                  <g fill="none" stroke="#9BE7FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M100 96V140M94 132L100 142L106 132"/>
+                    <path d="M200 96V140M194 132L200 142L206 132"/>
+                  </g>
+                  <g fill="none" stroke="#F6B454" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5">
+                    <path d="M40 160C40 120 40 100 40 92"/>
+                    <path d="M280 160C280 120 280 100 280 92"/>
+                  </g>
+                </svg>
+                <img src="images/concealed.jpg" alt="تكييف كونسيلد" data-i18n-alt="sys2_alt" width="640" height="400" loading="lazy" decoding="async">
+                <figcaption class="sys-tag" data-i18n="sys_diagram">مخطط توضيحي</figcaption>
+              </figure>
+              <div class="sys-body">
+                <h3><span data-i18n="sys2_name">كونسيلد (Concealed)</span><small data-i18n="sys2_sub">وحدة مخفية في السقف المستعار</small></h3>
+                <p data-i18n="sys2_d">وحدة داخلية تُركَّب فوق السقف المستعار، ولا يظهر منها غير جريلات التوزيع والرجوع، فيبقى الديكور نظيفاً.</p>
+                <dl class="specs">
+                  <div><dt data-i18n="spec_use">الأنسب لـ</dt><dd data-i18n="sys2_use">غرف الاجتماعات، المكاتب، العيادات، المحلات بسقف مستعار</dd></div>
+                  <div><dt data-i18n="spec_strong">نقطة القوة</dt><dd data-i18n="sys2_strong">شكل نظيف وتشغيل هادئ نسبياً</dd></div>
+                  <div><dt data-i18n="spec_note">يُراعى</dt><dd data-i18n="sys2_note">يحتاج ارتفاعاً كافياً فوق السقف المستعار وفتحة وصول للصيانة</dd></div>
+                  <div><dt data-i18n="spec_install">التركيب</dt><dd data-i18n="sys2_install">مواسير نحاس وصرف تكثيف وجريلات</dd></div>
+                </dl>
+                <a class="sys-cta js-wa-sys" href="#contact" data-sys="sys2_name" data-i18n="sys_ask">اسأل عن هذا النظام</a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Ducted -->
+          <li class="sys">
+            <article class="sys-card tilt">
+              <figure class="sys-media">
+                <svg class="sys-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                  <g fill="rgba(155,231,250,.08)" stroke="#9BE7FA" stroke-width="2" stroke-linejoin="round">
+                    <rect x="18" y="52" width="74" height="70" rx="6"/>
+                    <circle cx="55" cy="87" r="20"/>
+                    <path d="M92 66H292V92H92Z"/>
+                    <path d="M126 92V124M176 92V124M226 92V124M276 92V124"/>
+                    <path d="M116 124H136L132 134H120ZM166 124H186L182 134H170ZM216 124H236L232 134H220ZM266 124H286L282 134H270Z"/>
+                  </g>
+                  <g fill="none" stroke="#9BE7FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M126 142V170M120 162L126 172L132 162"/>
+                    <path d="M176 142V170M170 162L176 172L182 162"/>
+                    <path d="M226 142V170M220 162L226 172L232 162"/>
+                    <path d="M276 142V170M270 162L276 172L282 162"/>
+                  </g>
+                  <path d="M100 79H284" stroke="#F6B454" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round" fill="none"/>
+                </svg>
+                <img src="images/ducted.jpg" alt="تكييف دكت" data-i18n-alt="sys3_alt" width="640" height="400" loading="lazy" decoding="async">
+                <figcaption class="sys-tag" data-i18n="sys_diagram">مخطط توضيحي</figcaption>
+              </figure>
+              <div class="sys-body">
+                <h3><span data-i18n="sys3_name">دكت (Ducted)</span><small data-i18n="sys3_sub">شبكة دكت توزع الهواء على المكان</small></h3>
+                <p data-i18n="sys3_d">وحدة مركزية تدفع الهواء في شبكة دكت صاج معزول إلى فتحات توزيع، لتغطية مساحات كبيرة بتوزيع متساوٍ.</p>
+                <dl class="specs">
+                  <div><dt data-i18n="spec_use">الأنسب لـ</dt><dd data-i18n="sys3_use">مساحات كبيرة مفتوحة، مطاعم، قاعات، محلات واسعة</dd></div>
+                  <div><dt data-i18n="spec_strong">نقطة القوة</dt><dd data-i18n="sys3_strong">توزيع متساوٍ للهواء، وإمكانية إدخال هواء نقي</dd></div>
+                  <div><dt data-i18n="spec_note">يُراعى</dt><dd data-i18n="sys3_note">يحتاج رسم مسار الدكت وحساب الضغط، ومساحة للمجاري فوق السقف</dd></div>
+                  <div><dt data-i18n="spec_install">التركيب</dt><dd data-i18n="sys3_install">دكت صاج معزول، ديفيوزر، وفلاتر</dd></div>
+                </dl>
+                <a class="sys-cta js-wa-sys" href="#contact" data-sys="sys3_name" data-i18n="sys_ask">اسأل عن هذا النظام</a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Calculator ================= -->
+    <section class="section calc-section" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <h2 class="section-title" id="calc-title" data-i18n="calc_title">احسب قدرة التكييف المطلوبة</h2>
+        <p class="section-lead" data-i18n="calc_intro">تقدير سريع بالمساحة. المعاينة تعطيك الحساب الدقيق.</p>
+
+        <div class="calc">
+          <form class="calc-form" id="calcForm" novalidate autocomplete="off">
+            <div class="field">
+              <label for="c-area" data-i18n="lbl_area">المساحة (م²)</label>
+              <div class="area-row">
+                <input id="c-area" type="text" inputmode="decimal" dir="ltr" value="40" aria-describedby="err-area">
+                <input id="c-area-r" type="range" min="10" max="300" step="5" value="40" aria-label="المساحة" data-i18n-aria="lbl_area">
+              </div>
+              <p class="field-error" id="err-area" role="alert"></p>
+            </div>
+
+            <fieldset class="field chips">
+              <legend data-i18n="lbl_use">نوع المكان</legend>
+              <label class="chip"><input type="radio" name="use" value="res"><span data-i18n="use_res">سكني</span></label>
+              <label class="chip"><input type="radio" name="use" value="office" checked><span data-i18n="use_office">مكتب</span></label>
+              <label class="chip"><input type="radio" name="use" value="clinic"><span data-i18n="use_clinic">عيادة</span></label>
+              <label class="chip"><input type="radio" name="use" value="shop"><span data-i18n="use_shop">محل</span></label>
+              <label class="chip"><input type="radio" name="use" value="cafe"><span data-i18n="use_cafe">مطعم أو كافيه</span></label>
+            </fieldset>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="c-height" data-i18n="lbl_height">ارتفاع السقف</label>
+                <select id="c-height">
+                  <option value="2.7" data-i18n="h_27">2.7 م</option>
+                  <option value="3" selected data-i18n="h_30">3 م</option>
+                  <option value="3.5" data-i18n="h_35">3.5 م</option>
+                  <option value="4" data-i18n="h_40">4 م</option>
+                  <option value="5" data-i18n="h_50">5 م أو أكثر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-people" data-i18n="lbl_people">عدد الأشخاص (اختياري)</label>
+                <input id="c-people" type="text" inputmode="numeric" dir="ltr" placeholder="—">
+              </div>
+            </div>
+
+            <fieldset class="field chips">
+              <legend data-i18n="lbl_sun">التعرض للشمس</legend>
+              <label class="chip"><input type="radio" name="sun" value="low"><span data-i18n="sun_low">قليل (دور وسطي)</span></label>
+              <label class="chip"><input type="radio" name="sun" value="mid" checked><span data-i18n="sun_mid">متوسط</span></label>
+              <label class="chip"><input type="radio" name="sun" value="high"><span data-i18n="sun_high">عالٍ (آخر دور أو زجاج كثير)</span></label>
+            </fieldset>
+          </form>
+
+          <div class="calc-result" id="calcResult">
+            <p class="res-label" data-i18n="res_title">الحمل التقريبي</p>
+            <p class="res-main"><output id="rBtu" dir="ltr">22,000</output><span class="res-unit" dir="ltr">BTU/h</span></p>
+            <dl class="res-sub">
+              <div><dt data-i18n="res_tr">طن تبريد</dt><dd id="rTr" dir="ltr">1.8</dd></div>
+              <div><dt data-i18n="res_kw">كيلوواط</dt><dd id="rKw" dir="ltr">6.4</dd></div>
+            </dl>
+            <p class="res-size" id="rSize" role="status"></p>
+            <ul class="sizes" id="sizes" dir="ltr" aria-hidden="true"></ul>
+            <p class="calc-note" data-i18n="calc_note">تقدير مبدئي بقاعدة المساحة، ولا يغني عن حساب الأحمال بعد المعاينة.</p>
+            <a class="btn btn-primary btn-block js-wa-calc" href="#contact" data-i18n="calc_cta">اطلب معاينة بهذه الأرقام</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Services ================= -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <h2 class="section-title" id="services-title" data-i18n="svc_title">الخدمات</h2>
@@ -96,6 +330,10 @@
           <li class="svc">
             <h3 data-i18n="svc3_t">ستاير الهواء</h3>
             <p data-i18n="svc3_d">توريد وتركيب ستاير الهواء للأبواب التجارية والصناعية، لمنع تسرب الهواء المكيّف إلى الخارج.</p>
+          </li>
+          <li class="svc">
+            <h3 data-i18n="svc5_t">عقود الصيانة السنوية</h3>
+            <p data-i18n="svc5_d">زيارات دورية مجدولة لوحدات التكييف الموجودة، بجدول زيارات واضح.</p>
           </li>
           <li class="svc svc-soon">
             <h3><span data-i18n="svc4_t">أنظمة الحريق</span><span class="badge" data-i18n="svc4_badge">قريباً</span></h3>
@@ -138,6 +376,7 @@
       </div>
     </section>
 
+    <!-- ================= Contact ================= -->
     <section class="section section-tint" id="contact" aria-labelledby="contact-title">
       <div class="container contact">
         <div class="contact-copy">
@@ -168,8 +407,10 @@
             <select id="f-service" name="service" aria-describedby="err-service" required>
               <option value="" data-i18n="opt_select">اختر الخدمة</option>
               <option value="central" data-i18n="opt_central">التكييف المركزي / VRF</option>
+              <option value="concealed" data-i18n="opt_concealed">تكييف كونسيلد</option>
               <option value="ducts" data-i18n="opt_ducts">دكت التكييف والعزل</option>
               <option value="curtains" data-i18n="opt_curtains">ستاير الهواء</option>
+              <option value="amc" data-i18n="opt_amc">عقد صيانة سنوي</option>
               <option value="fire" data-i18n="opt_fire">أنظمة الحريق (استفسار)</option>
               <option value="other" data-i18n="opt_other">أخرى / لا أعرف بعد</option>
             </select>
@@ -196,7 +437,13 @@
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <a class="wa-float js-wa" href="#contact" data-i18n-aria="hdr_wa" aria-label="واتساب">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4 5.2v1.6h8V9.2H8Zm0 3.2V14h5v-1.6H8Z"/></svg>
+  </a>
+
+  <script src="config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/hero.js" defer></script>
 </body>
 </html>
