@@ -179,7 +179,7 @@
       statusBox.appendChild(document.createTextNode(' '));
       var a = document.createElement('a');
       a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = T[lang].ok_link;
+      a.textContent = T[lang][msgKey + '_link'] || T[lang].ok_link;
       statusBox.appendChild(a);
     }
   }
@@ -217,6 +217,7 @@
 
     renderCalc();
     refreshSysLinks();
+    refreshMailLinks();
     try { localStorage.setItem('airis-lang', lang); } catch (e) { /* ignore */ }
     document.dispatchEvent(new CustomEvent('airis:lang', { detail: { lang: lang } }));
   }
@@ -242,16 +243,27 @@
   if (cfg.phoneDisplay) {
     phoneEl.textContent = cfg.phoneDisplay;
     phoneEl.href = 'tel:' + String(cfg.phoneDisplay).replace(/[^\d+]/g, '');
-    phoneEl.hidden = false;
+    $('rowPhone').hidden = false;
   }
 
-  var emailEl = $('directEmail');
   var emailAddr = String(cfg.email || '').trim();
-  if (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(emailAddr)) {
-    emailEl.textContent = emailAddr;
-    emailEl.href = 'mailto:' + emailAddr;
-    emailEl.hidden = false;
+  var EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(emailAddr) ? emailAddr : '';
+  function mailLink(subject, body) {
+    if (!EMAIL) { return ''; }
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject || '') + '&body=' + encodeURIComponent(body || '');
   }
+  if (EMAIL) {
+    $('directEmail').textContent = EMAIL;
+    $('directEmail').href = 'mailto:' + EMAIL;
+    $('rowEmail').hidden = false;
+  }
+  function refreshMailLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('.js-mail'), function (a) {
+      var url = mailLink(T[lang].mail_subject, '');
+      a.href = url || '#contact';
+    });
+  }
+  refreshMailLinks();
 
   /* ---------- Request form ---------- */
   function validate() {
@@ -294,6 +306,14 @@
     setStatus('', 'ok');
     var v = validate();
     if (!v) { return; }
+    var channel = (e.submitter && e.submitter.value) || 'wa';
+    if (channel === 'mail') {
+      var mail = mailLink(T[lang].mail_subject, buildMessage(v));
+      if (!mail) { setStatus('err_mail_cfg', 'error'); return; }
+      window.location.href = mail;
+      setStatus('ok_mail', 'ok', mail);
+      return;
+    }
     var url = waLink(buildMessage(v));
     if (!url) { setStatus('err_cfg', 'error'); return; }
     window.open(url, '_blank', 'noopener');

@@ -393,14 +393,23 @@
       <div class="container contact">
         <div class="contact-copy">
           <h2 class="section-title" id="contact-title" data-i18n="contact_title">اطلب معاينة مجانية</h2>
-          <p data-i18n="contact_text">اكتب بياناتك وسنكمل معك على واتساب.</p>
+          <p data-i18n="contact_text">اكتب بياناتك وسنرد عليك بالبريد الإلكتروني أو على واتساب.</p>
           <p class="contact-direct">
-            <span data-i18n="contact_direct">أو راسلنا مباشرة</span>
+            <span data-i18n="contact_direct">تواصل معنا مباشرة</span>
           </p>
+          <ul class="contact-list">
+            <li id="rowEmail" hidden>
+              <span class="cl-label" data-i18n="lbl_email">البريد الإلكتروني</span>
+              <a class="contact-line" id="directEmail" href="#"></a>
+            </li>
+            <li id="rowPhone" hidden>
+              <span class="cl-label" data-i18n="lbl_wa">واتساب والاتصال</span>
+              <a class="contact-line" id="directPhone" href="#"></a>
+            </li>
+          </ul>
           <p class="contact-links">
-            <a class="btn btn-dark js-wa" href="#contact" data-i18n="cta_wa">تواصل عبر واتساب</a>
-            <a class="phone-link" id="directPhone" href="#" hidden></a>
-            <a class="phone-link" id="directEmail" href="#" hidden></a>
+            <a class="btn btn-dark js-mail" href="#contact" data-i18n="cta_mail">راسلنا بالبريد</a>
+            <a class="btn btn-wa js-wa" href="#contact" data-i18n="cta_wa">تواصل عبر واتساب</a>
           </p>
         </div>
 
@@ -435,8 +444,11 @@
             <p class="field-error" id="err-location" role="alert"></p>
           </div>
 
-          <button class="btn btn-primary btn-block" type="submit" data-i18n="form_submit">أرسل الطلب على واتساب</button>
-          <p class="form-note" data-i18n="form_note">سيفتح واتساب برسالة جاهزة. اضغط إرسال هناك لإتمام الطلب.</p>
+          <div class="form-actions">
+            <button class="btn btn-dark" type="submit" name="channel" value="mail" data-i18n="form_mail">راسلنا بالبريد</button>
+            <button class="btn btn-wa" type="submit" name="channel" value="wa" data-i18n="form_wa">تواصل عبر واتساب</button>
+          </div>
+          <p class="form-note" data-i18n="form_note">اختر البريد الإلكتروني أو واتساب. سيفتح التطبيق برسالة جاهزة، اضغط إرسال هناك لإتمام الطلب.</p>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
