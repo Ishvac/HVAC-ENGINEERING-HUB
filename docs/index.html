@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-crF12QFBSiUsOcSJfvRk5rO06sLjGOuV4Udsj6oiFXY='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIRIS | التكييف المركزي والهندسة الميكانيكية</title>
   <meta name="description" content="AIRIS: تصميم وتوريد وتركيب أنظمة VRF والتكييف الكونسيلد والدكت في مصر. احسب قدرة التكييف واطلب معاينة مجانية.">
@@ -404,12 +406,12 @@
         <form class="form" id="quoteForm" novalidate>
           <div class="field">
             <label for="f-name" data-i18n="form_name">الاسم</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" data-i18n-placeholder="ph_name" placeholder="مثال: أحمد محمد" aria-describedby="err-name" required>
+            <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" data-i18n-placeholder="ph_name" placeholder="مثال: أحمد محمد" aria-describedby="err-name" required>
             <p class="field-error" id="err-name" role="alert"></p>
           </div>
           <div class="field">
             <label for="f-phone" data-i18n="form_phone">رقم التليفون</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" data-i18n-placeholder="ph_phone" placeholder="01xxxxxxxxx" aria-describedby="err-phone" required>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" data-i18n-placeholder="ph_phone" placeholder="01xxxxxxxxx" aria-describedby="err-phone" required>
             <p class="field-error" id="err-phone" role="alert"></p>
           </div>
           <div class="field">
@@ -428,7 +430,7 @@
           </div>
           <div class="field">
             <label for="f-location" data-i18n="form_location">موقع المشروع</label>
-            <input id="f-location" name="location" type="text" autocomplete="address-level2" data-i18n-placeholder="ph_location" placeholder="المدينة أو المنطقة" aria-describedby="err-location" required>
+            <input id="f-location" name="location" type="text" maxlength="100" autocomplete="address-level2" data-i18n-placeholder="ph_location" placeholder="المدينة أو المنطقة" aria-describedby="err-location" required>
             <p class="field-error" id="err-location" role="alert"></p>
           </div>
 
