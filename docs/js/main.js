@@ -245,6 +245,14 @@
     phoneEl.hidden = false;
   }
 
+  var emailEl = $('directEmail');
+  var emailAddr = String(cfg.email || '').trim();
+  if (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(emailAddr)) {
+    emailEl.textContent = emailAddr;
+    emailEl.href = 'mailto:' + emailAddr;
+    emailEl.hidden = false;
+  }
+
   /* ---------- Request form ---------- */
   function validate() {
     var vals = {
